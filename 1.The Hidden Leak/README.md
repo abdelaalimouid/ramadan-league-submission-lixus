@@ -1,10 +1,10 @@
+![The Hidden Leak](figs/prob1fig.png)
+
 # Optimizing the Seq2Seq Bottleneck
 
 ## Overview
 
 In a standard Sequence-to-Sequence (Seq2Seq) neural machine translation model, the encoder must compress the entire source sentence into a single fixed-length context vector. This can create a **bottleneck** for long or complex sentences, causing critical information to be lost. The goal of this competition is to propose **intuitive optimizations** that address this bottleneck.
-
-![Architectural Marvel](figs/archet.png)
 
 ## The Problem
 
