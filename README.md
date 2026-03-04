@@ -55,12 +55,24 @@ Please ensure that every line of code is well documented and explained. Failure 
 
 Follow these steps to submit your work from your own GitHub account.
 
-1. Create your own repository on GitHub
-   - Go to GitHub and create a new empty repository (example: `ramadan-league-submission`).
+1. *If you don't have git:*Install Git (one-time setup)
+   - Download and install Git: https://git-scm.com/downloads
+   - After installation, open a terminal and verify:
+
+```bash
+git --version
+```
+
+2. Create a local folder on your computer
+   - Choose a location (for example, Desktop) and create a folder for the competition.
+
+
+3. Create your own repository on GitHub
+   - Go to GitHub and create a new empty repository (example: `ramadan-league-submission-teamXX`).
    - Do not initialize it with a README if possible.
 
-2. Clone this competition repository to your computer
-   - Open terminal in the folder where you want the project.
+4. Clone this competition repository to your computer
+   - Run this inside the local folder you just created:
    - Run:
 
 ```bash
@@ -68,7 +80,7 @@ git clone https://github.com/<competition-owner>/<competition-repo>.git
 cd <competition-repo>
 ```
 
-3. Connect your local copy to your personal repository
+5. Connect your local copy to your personal repository
    - Replace `<your-username>` and `<your-repo>`:
 
 ```bash
@@ -77,11 +89,11 @@ git remote add origin https://github.com/<your-username>/<your-repo>.git
 git remote -v
 ```
 
-4. Add your solutions
+6. Add your solutions
    - Work inside each problem folder and add your required files (`.md`, `.txt`, `.ipynb`, `.py`).
    - Save all changes.
 
-5. Commit your work
+7. Commit your work
    - Run:
 
 ```bash
@@ -89,20 +101,14 @@ git add .
 git commit -m "Add solutions for Ramadan League problems"
 ```
 
-6. Push to your GitHub repository
+8. Push to your GitHub repository
    - If your main branch is `main`:
 
 ```bash
 git push -u origin main
 ```
 
-   - If your branch is `master`, use:
-
-```bash
-git push -u origin master
-```
-
-7. Submit your repository link
+9. Submit your repository link
    - Open your personal GitHub repository in browser.
    - Copy the URL and submit it in the Google Form below.
 
