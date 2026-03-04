@@ -1,30 +1,43 @@
 ## Overview
 
-In this problem, you will debug an implementation of a Univariate Linear Regression model. The provided code contains bugs. Your task is to find and fix the bugs to create a properly functioning model.
+In this problem, you will debug an implementation of **Logistic Regression** trained using **Gradient Descent**.
+The provided code contains multiple bugs that prevent correct learning.
 
 ## Background
 
-Linear Regression is one of the foundational algorithms in machine learning, used to model the relationship between a dependent variable (y) and one or more independent variables (X) by fitting a linear equation to the observed data. In Univariate Linear Regression, we have just one independent variable.
+Logistic Regression predicts the probability of class 1 using:
 
-The model uses the following equation for prediction:
-```
-y = θ₀ + θ₁x
-```
+p(y=1|x) = sigmoid(w0 + w1*x)
+
 Where:
-- θ₀ is the intercept (bias)
-- θ₁ is the slope (weight)
+
+sigmoid(z) = 1 / (1 + exp(-z))
+
+The model is trained by minimizing **Binary Cross-Entropy (Log Loss)**:
+
+L = -mean( y*log(p) + (1-y)*log(1-p) )
 
 ## The Challenge
 
-The provided `UnivariateLinearRegression` class contains implementations of:
-- Model initialization
-- Hypothesis function
-- Cost computation
-- Gradient descent optimization
-- Model fitting and prediction
- 
-Your tasks are to:
-1. Identify and fix the bugs
-2. Demonstrate that your fixes work by running the model on the generated sample, Expected output:
-    - Trained parameters: θ₀ = 3.2396, θ₁ = 1.9373
-    - Mean Absolute Error (MAE): 1.4165
+The file `buggy_logistic_regression.py` contains bugs inside:
+- the sigmoid function
+- the loss computation
+- the gradient descent update
+
+### Your tasks
+
+1. Identify and fix the bugs.
+2. Run the script after fixing it.
+3. Your output should match the expected values (small floating error is acceptable).
+
+## Expected Output
+
+- Trained parameters: w0 = -0.6723, w1 = 2.0394
+- Accuracy: 0.8600
+- LogLoss: 0.3081
+
+## Notes
+
+- You are not allowed to change the dataset generation (seed must remain 42).
+- You may add small numerical stabilizers (like eps) if needed.
+- Focus on correctness, not performance.

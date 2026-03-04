@@ -1,42 +1,58 @@
 ![The Hidden Leak](figs/prob1fig.png)
 
-# Optimizing the Seq2Seq Bottleneck
+# Fixing Data Leakage in Time Series Forecasting
 
 ## Overview
 
-In a standard Sequence-to-Sequence (Seq2Seq) neural machine translation model, the encoder must compress the entire source sentence into a single fixed-length context vector. This can create a **bottleneck** for long or complex sentences, causing critical information to be lost. The goal of this competition is to propose **intuitive optimizations** that address this bottleneck.
+Many forecasting models "look amazing" on paper… because the evaluation is accidentally **leaking future information** into training.
+This problem tests your ability to reason about **proper experimental design** in time-series ML.
 
 ## The Problem
 
-- **Current Approach**  
-  - A Seq2Seq encoder reads the entire source sentence and produces a single, fixed-size context vector.  
-  - The decoder then generates the target sentence from this single vector.  
+You are given a dataset of daily sales:
+- `date`
+- `sales`
+- optional exogenous features: `price`, `promotion`, `holiday`, `weather`
 
-- **Issue**  
-  - For longer or more complex sentences, crucial details can be lost during compression.  
-  - Performance degrades when the source text exceeds the length or complexity of examples seen in training.
+A team trains a model and claims **very low error**.
+But you suspect the pipeline has **data leakage** and **invalid evaluation**.
+
+Common symptoms:
+- Random train/test split on time series
+- Feature scaling / imputation done on the full dataset before splitting
+- Using future-target information indirectly (rolling features computed incorrectly)
+- Tuning hyperparameters using the test set
 
 ## Your Task
 
-1. **Propose a High-Level Solution**  
-   - Explain **how** you would modify or enhance the Seq2Seq architecture to mitigate the bottleneck.  
-   - No need to implement or train a model—focus on the conceptual approach.  
+1. **Identify Leakage Risks**
+   - List the most likely leakage points in a typical time-series ML pipeline (at least 5).
+   - For each one, explain *why* it leaks and *how it inflates performance*.
 
-2. **(Optional) Pseudo-Code**  
-   - If you wish, provide a brief sketch or pseudo-code showing how your method would integrate into a Seq2Seq pipeline.
+2. **Propose a Correct Evaluation Protocol**
+   - Describe a proper time-series validation strategy (e.g., rolling/expanding window backtesting).
+   - Explain where feature engineering, scaling, imputation, and hyperparameter tuning should happen.
+
+3. **Robustness Improvements (Bonus)**
+   - Propose 2–3 practical improvements to make the model more reliable in real deployment
+     (concept drift monitoring, retraining schedule, baseline comparisons, etc.)
+
+## Optional: Pseudo-Code
+
+You may include pseudo-code to sketch:
+- how to generate rolling splits
+- how to fit preprocessors only on training folds
+- how to evaluate and aggregate metrics across folds
 
 ## What to Submit
 
-- A **short explanation** describing your solution to the bottleneck issue.  
-- Optionally, **pseudo-code** that outlines how your approach might be integrated into a Seq2Seq model.
+- A short, clear explanation answering the tasks above.
+- Optional pseudo-code.
 
 ## Evaluation
 
-Submissions will be judged on:
-1. **Clarity** – How well you describe the bottleneck and your proposed solution.  
-2. **Feasibility** – The extent to which your idea can be reasonably implemented (even though you’re not coding it).  
-3. **Innovation** – Creativity in addressing the bottleneck, especially for longer or more complex sentences.
-
-
-
-We look forward to your **insightful** and **creative** solutions for optimizing Seq2Seq models!
+Submissions are judged on:
+1. **Clarity** – How clearly you explain leakage and correct evaluation.
+2. **Correctness** – Whether your protocol is actually leak-free.
+3. **Practicality** – Whether it’s realistic to implement in a real ML workflow.
+4. **Insight** – Strong reasoning about deployment reliability.

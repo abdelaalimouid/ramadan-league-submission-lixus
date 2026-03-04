@@ -1,101 +1,79 @@
 import numpy as np
 
-class UnivariateLinearRegression:
+class LogisticRegressionGD:
     def __init__(self):
-        self.theta_0 = 0
-        self.theta_1 = 0
-        
+        self.w0 = 0.0
+        self.w1 = 0.0
 
-    def hypothesis(self, x):
-        """Calculate the predicted y value for a given x value."""
-        return self.theta_0 + self.theta_1 * x
-    
+    def sigmoid(self, z):
+        # BUG: wrong sign in exponent (will break training direction)
+        return 1 / (1 + np.exp(z))
 
-    def compute_cost(self, X, y):
+    def predict_proba(self, X):
         """
-        Compute the cost function J(theta_0, theta_1).
-        
-        Parameters:
-        X (numpy.ndarray): Feature values
-        y (numpy.ndarray): Target values
-        
-        Returns:
-        float: Cost value
+        X: shape (m,) 1D feature vector
+        returns: probabilities shape (m,)
         """
+        z = self.w0 + self.w1 * X
+        return self.sigmoid(z)
+
+    def compute_loss(self, X, y):
+        """
+        Binary cross-entropy loss:
+        L = -mean(y*log(p) + (1-y)*log(1-p))
+        """
+        p = self.predict_proba(X)
+
+        # BUG: missing negative sign and using sum instead of mean
+        loss = np.sum(y * np.log(p + 1e-12) + (1 - y) * np.log(1 - p + 1e-12))
+        return loss
+
+    def gradient_descent(self, X, y, alpha=0.1, iterations=2000):
         m = len(y)
-        predictions = self.hypothesis(X)
-        errors = predictions - y
-        cost = (1/(2*m)) * np.sum(errors)
-        return cost
-    
 
-    def gradient_descent(self, X, y, alpha=0.01, iterations=1500):
-        """
-        Perform gradient descent to minimize the cost function.
-        
-        Parameters:
-        X (numpy.ndarray): Feature values
-        y (numpy.ndarray): Target values
-        alpha (float): Learning rate
-        iterations (int): Number of iterations
-        """
-        m = len(y)
-        self.cost_history = []
-        
         for _ in range(iterations):
-            predictions = self.hypothesis(X)
-            errors = predictions - y
-            
-            theta_0_gradient = (1/m) * np.sum(errors)
-            theta_1_gradient = (1/m) * np.sum(errors - X)
-            
-            self.theta_0 = self.theta_0 - alpha * theta_0_gradient
-            self.theta_1 = self.theta_1 - alpha * theta_1_gradient
+            p = self.predict_proba(X)
+            errors = p - y
 
+            # BUG: wrong gradients (sign / formula issues)
+            grad_w0 = (1 / m) * np.sum(errors)
+            grad_w1 = (1 / m) * np.sum(errors - X)
 
-    def fit(self, X, y, alpha=0.01, iterations=1500):
-        """
-        Train the model on the given data.
-        
-        Parameters:
-        X (numpy.ndarray): Feature values
-        y (numpy.ndarray): Target values
-        alpha (float): Learning rate
-        iterations (int): Number of iterations
-        """
-        self.theta_0 = 0
-        self.theta_1 = 0
-        self.gradient_descent(X, y, alpha, iterations)
+            self.w0 = self.w0 + alpha * grad_w0
+            self.w1 = self.w1 - alpha * grad_w1
+
+    def fit(self, X, y, alpha=0.1, iterations=2000):
+        self.w0 = 0.0
+        self.w1 = 0.0
+        self.gradient_descent(X, y, alpha=alpha, iterations=iterations)
         return self
-    
-    
-    def predict(self, X):
-        """
-        Make predictions for the feature values.
-        
-        Parameters:
-        X (numpy.ndarray): Feature values
-        
-        Returns:
-        numpy.ndarray: Predicted values
-        """
-        return self.hypothesis(X)
-    
 
+    def predict(self, X, threshold=0.5):
+        return (self.predict_proba(X) >= threshold).astype(int)
 
 
 if __name__ == "__main__":
     np.random.seed(42)
-    X = np.random.rand(100) * 10
-    y = 2 * X + 3 + np.random.randn(100) * 2
-    
 
-    model = UnivariateLinearRegression()
-    model.fit(X, y, alpha=0.01, iterations=1000)
-    
+    # --- synthetic dataset ---
+    X = np.random.randn(200) * 2
+    true_w1 = 1.7
+    true_w0 = -0.4
 
-    y_pred = model.predict(X)
+    logits = true_w0 + true_w1 * X
+    probs = 1 / (1 + np.exp(-logits))
+    y = (np.random.rand(200) < probs).astype(int)
 
-    mae = np.mean(np.abs(y - y_pred))
-    print(f"Trained parameters: θ₀ = {model.theta_0:.4f}, θ₁ = {model.theta_1:.4f}")
-    print(f"Mean Absolute Error (MAE): {mae:.4f}")
+    model = LogisticRegressionGD()
+    model.fit(X, y, alpha=0.2, iterations=2000)
+
+    p = model.predict_proba(X)
+    y_hat = model.predict(X)
+
+    acc = np.mean(y_hat == y)
+    # log loss
+    logloss = -(y * np.log(p + 1e-12) + (1 - y) * np.log(1 - p + 1e-12)).mean()
+
+    print(f"Trained parameters: w0 = {model.w0:.4f}, w1 = {model.w1:.4f}")
+    print(f"Accuracy: {acc:.4f}")
+    print(f"LogLoss: {logloss:.4f}")

@@ -1,15 +1,33 @@
 ![Image](https://github.com/user-attachments/assets/e4a1d970-cae3-4a86-b4b1-a0f9fdc00edf)
 # Welcome to the Ramadan League Data Science Competition!
 
-We are excited to have you participate in this challenge. The competition is divided into five problems, each designed to test your skills in different aspects of data science.
+We are excited to have you participate in this challenge. The competition is divided into four problems, each designed to test your skills in different aspects of data science.
+
+## Learning First
+
+This competition is designed first and foremost as a learning experience.
+Please avoid using AI tools, especially coding agents, to solve the problems.
+Take time to deeply research each topic, understand the methods you apply, and build your solutions through your own reasoning and experimentation.
 
 ## Competition Structure
 
 ### Problems:
-1. [**Architectural Marvel** (20%)](./1.%20Architectural%20Marvel/)  
-2. [**Sentiment Sleuth** (30%)](./2.%20Sentiment%20Sleuth/)
-3. [**Code Breaker** (20%)](./3.%20Code%20Breaker/)  
-4. [**Taxi Time Challenge** (30%)](./4.%20Taxi%20Time%20Challenge/)
+1. [**1.The Hidden Leak** (20%)](./1.The%20Hidden%20Leak/)  
+   Short description: Identify and prevent data leakage in a time-series forecasting pipeline, then propose a leak-free evaluation protocol.  
+   Difficulty: Medium  
+   Submission format: `report.md` or `report.txt` (required), optional `analysis.ipynb` for pseudo-code/backtesting sketch.  
+2. [**2. Sentiment Sleuth** (30%)](./2.%20Sentiment%20Sleuth/)
+   Short description: Build a multiclass tweet sentiment classifier (negative, neutral, positive) from labeled text data.  
+   Difficulty: Medium  
+   Submission format: `solution.ipynb` (required) and optional `train.py` for reproducible training script.  
+3. [**3. Buggy Logistic Regression** (20%)](./3.%20Buggy%20Logistic%20Regression/)  
+   Short description: Debug and correct a broken machine learning implementation, then verify expected model behavior.  
+   Difficulty: Easy-Medium  
+   Submission format: fixed `problem.py` (required) and a short `notes.md` explaining identified bugs and fixes.  
+4. [**4. Taxi Time Challenge** (30%)](./4.%20Taxi%20Time%20Challenge/)
+   Short description: Predict taxi trip duration using temporal and geospatial trip features with strong feature engineering.  
+   Difficulty: Hard  
+   Submission format: `solution.ipynb` (required), optional `train.py` + `inference.py` for clean pipeline separation.  
 
 
 ### Scoring System
@@ -36,7 +54,7 @@ Please ensure that every line of code is well documented and explained. Failure 
 ## Submit Your Repository
 
 Please refer to the following form to submit your repositories:
-[google form](https://docs.google.com/forms/d/e/1FAIpQLSenHRbQEk1E8W6mZ4BgZclT1IcdOYBPfvoJsoThYg3YZBQybw/viewform?usp=dialog)
+[google form](https://docs.google.com/forms/d/e/1FAIpQLSceSTzbDgOv_c-mDuGWFyJOco8_GXw8w4IJPfDxCBK4zb9TsA/viewform?usp=header)
 
 <br>
 <br>
