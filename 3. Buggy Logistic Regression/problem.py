@@ -6,8 +6,8 @@ class LogisticRegressionGD:
         self.w1 = 0.0
 
     def sigmoid(self, z):
-        # BUG: wrong sign in exponent (will break training direction)
-        return 1 / (1 + np.exp(z))
+        # BUG FIX: exponent must be -z, not +z. Using exp(z) would invert the sigmoid.
+        return 1 / (1 + np.exp(-z))
 
     def predict_proba(self, X):
         """
@@ -24,8 +24,9 @@ class LogisticRegressionGD:
         """
         p = self.predict_proba(X)
 
-        # BUG: missing negative sign and using sum instead of mean
-        loss = np.sum(y * np.log(p + 1e-12) + (1 - y) * np.log(1 - p + 1e-12))
+        # BUG FIX: must use (1 - y) for the second term, not (1 + y).
+        # Also added epsilon (1e-12) to avoid log(0).
+        loss = -np.mean(y * np.log(p + 1e-12) + (1 - y) * np.log(1 - p + 1e-12))
         return loss
 
     def gradient_descent(self, X, y, alpha=0.1, iterations=2000):
@@ -35,11 +36,11 @@ class LogisticRegressionGD:
             p = self.predict_proba(X)
             errors = p - y
 
-            # BUG: wrong gradients (sign / formula issues)
             grad_w0 = (1 / m) * np.sum(errors)
-            grad_w1 = (1 / m) * np.sum(errors - X)
+            grad_w1 = (1 / m) * np.sum(errors * X)
 
-            self.w0 = self.w0 + alpha * grad_w0
+            # BUG FIX: must subtract the gradient (gradient descent), not add it.
+            self.w0 = self.w0 - alpha * grad_w0
             self.w1 = self.w1 - alpha * grad_w1
 
     def fit(self, X, y, alpha=0.1, iterations=2000):

@@ -3,3 +3,16 @@
 /4. Taxi Time Challenge/data.csv
 /.venv/
 /solution/
+
+# OS files
+.DS_Store
+
+# Large model files
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.rar
+
+# Large data
+*.rar
